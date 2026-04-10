@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TikTok-style 3D Football Physics Simulation - Generate viral football match videos" />
+  <title>Football Simulation Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Scoreboard Overlay -->
+  <div id="scoreboard">
+    <div id="team1-section" class="team-section">
+      <div id="team1-logo-display" class="team-logo-display">
+        <span class="team-logo-placeholder">T1</span>
+      </div>
+      <span id="team1-name-display" class="team-name">TEAM 1</span>
+    </div>
+    <div id="score-center">
+      <span id="score-text">0 — 0</span>
+      <span id="match-timer">00:00</span>
+    </div>
+    <div id="team2-section" class="team-section">
+      <div id="team2-logo-display" class="team-logo-display">
+        <span class="team-logo-placeholder">T2</span>
+      </div>
+      <span id="team2-name-display" class="team-name">TEAM 2</span>
+    </div>
+  </div>
+
+  <!-- Goal Flash Overlay -->
+  <div id="goal-flash" class="goal-flash hidden">
+    <span class="goal-text">⚽ GOAL! ⚽</span>
+  </div>
+
+  <!-- Settings Panel -->
+  <div id="settings-panel">
+    <button id="settings-toggle" title="Settings">⚙️</button>
+    <div id="settings-content" class="collapsed">
+      <h2>Match Settings</h2>
+
+      <div class="settings-group">
+        <label for="team1-name">Team 1 Name</label>
+        <input type="text" id="team1-name" value="Real Madrid" maxlength="16" />
+      </div>
+      <div class="settings-group">
+        <label for="team1-logo">Team 1 Logo</label>
+        <input type="file" id="team1-logo" accept="image/*" />
+      </div>
+
+      <div class="settings-group">
+        <label for="team2-name">Team 2 Name</label>
+        <input type="text" id="team2-name" value="Barcelona" maxlength="16" />
+      </div>
+      <div class="settings-group">
+        <label for="team2-logo">Team 2 Logo</label>
+        <input type="file" id="team2-logo" accept="image/*" />
+      </div>
+
+      <div class="settings-group">
+        <label for="match-duration">Match Duration (seconds)</label>
+        <input type="number" id="match-duration" value="60" min="10" max="300" />
+      </div>
+
+      <div class="settings-group">
+        <label for="ball-speed">Ball Speed</label>
+        <input type="range" id="ball-speed" min="1" max="10" value="5" />
+      </div>
+
+      <div class="settings-group">
+        <label for="player-count">Players Per Team</label>
+        <input type="range" id="player-count" min="1" max="5" value="2" />
+      </div>
+
+      <div class="button-row">
+        <button id="btn-start" class="btn btn-primary">▶ Start Match</button>
+        <button id="btn-reset" class="btn btn-secondary">↺ Reset</button>
+      </div>
+      <div class="button-row">
+        <button id="btn-record" class="btn btn-record">⏺ Record Video</button>
+        <button id="btn-stop-record" class="btn btn-stop" disabled>⏹ Stop & Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
